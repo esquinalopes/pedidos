@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root {
+  --pine-950: #071713;
+  --pine-900: #0B211C;
+  --pine-850: #0E2A24;
+  --pine-800: #13352D;
+  --gold-500: #D8A24A;
+  --gold-400: #E7B866;
+  --cream-100: #F6EFE0;
+  --cream-300: #C8BFA9;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  background-color: var(--pine-950);
+  color: var(--cream-100);
+  overscroll-behavior-y: contain;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 162, 74, 0.28);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS notch / home bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Clean thermal receipt print mode */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #thermal-receipt,
+  #thermal-receipt * {
+    visibility: visible !important;
+  }
+  #thermal-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 80mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 8px !important;
+    font-family: monospace !important;
+    font-size: 12px !important;
+  }
+}
